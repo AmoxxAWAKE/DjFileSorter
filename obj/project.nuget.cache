@@ -1,0 +1,36 @@
+{
+  "version": 2,
+  "dgSpecHash": "pN0sTnsdbRk=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Art OStan\\source\\repos\\DjFileSorter\\DjFileSorter\\DjFileSorter\\DjFileSorter.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Art OStan\\.nuget\\packages\\windowsapicodepack-core\\1.1.2\\windowsapicodepack-core.1.1.2.nupkg.sha512",
+    "C:\\Users\\Art OStan\\.nuget\\packages\\windowsapicodepack-shell\\1.1.1\\windowsapicodepack-shell.1.1.1.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1701",
+      "level": "Warning",
+      "message": "Das Paket \"WindowsAPICodePack-Core 1.1.2\" wurde nicht mit dem Projektzielframework \"net8.0-windows7.0\", sondern mit \".NETFramework,Version=v4.6.1, .NETFramework,Version=v4.6.2, .NETFramework,Version=v4.7, .NETFramework,Version=v4.7.1, .NETFramework,Version=v4.7.2, .NETFramework,Version=v4.8, .NETFramework,Version=v4.8.1\" wiederhergestellt. Dieses Paket ist mit Ihrem Projekt möglicherweise nicht vollständig kompatibel.",
+      "projectPath": "C:\\Users\\Art OStan\\source\\repos\\DjFileSorter\\DjFileSorter\\DjFileSorter\\DjFileSorter.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\Art OStan\\source\\repos\\DjFileSorter\\DjFileSorter\\DjFileSorter\\DjFileSorter.csproj",
+      "libraryId": "WindowsAPICodePack-Core",
+      "targetGraphs": [
+        "net8.0-windows"
+      ]
+    },
+    {
+      "code": "NU1701",
+      "level": "Warning",
+      "message": "Das Paket \"WindowsAPICodePack-Shell 1.1.1\" wurde nicht mit dem Projektzielframework \"net8.0-windows7.0\", sondern mit \".NETFramework,Version=v4.6.1, .NETFramework,Version=v4.6.2, .NETFramework,Version=v4.7, .NETFramework,Version=v4.7.1, .NETFramework,Version=v4.7.2, .NETFramework,Version=v4.8, .NETFramework,Version=v4.8.1\" wiederhergestellt. Dieses Paket ist mit Ihrem Projekt möglicherweise nicht vollständig kompatibel.",
+      "projectPath": "C:\\Users\\Art OStan\\source\\repos\\DjFileSorter\\DjFileSorter\\DjFileSorter\\DjFileSorter.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\Art OStan\\source\\repos\\DjFileSorter\\DjFileSorter\\DjFileSorter\\DjFileSorter.csproj",
+      "libraryId": "WindowsAPICodePack-Shell",
+      "targetGraphs": [
+        "net8.0-windows"
+      ]
+    }
+  ]
+}
