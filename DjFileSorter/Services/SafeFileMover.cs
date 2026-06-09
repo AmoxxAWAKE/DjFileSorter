@@ -1,4 +1,5 @@
-﻿using System.IO;
+﻿using System;
+using System.IO;
 
 namespace DjFileSorter.Services
 {
@@ -6,26 +7,22 @@ namespace DjFileSorter.Services
     {
         public void Move(string source, string target)
         {
+            if (string.IsNullOrWhiteSpace(source)) throw new ArgumentNullException(nameof(source));
+            if (string.IsNullOrWhiteSpace(target)) throw new ArgumentNullException(nameof(target));
+
+            string targetDir = Path.GetDirectoryName(target) ?? throw new InvalidOperationException("Ungültiger Zielpfad");
+            Directory.CreateDirectory(targetDir);
+
+            string tempTarget = target + ".tmp";
+
+            File.Copy(source, tempTarget, true);
+
             if (File.Exists(target))
-            {
-                string dir = Path.GetDirectoryName(target);
-                string name = Path.GetFileNameWithoutExtension(target);
-                string ext = Path.GetExtension(target);
+                File.Delete(target);
 
-                int counter = 1;
-                string newTarget;
+            File.Move(tempTarget, target);
 
-                do
-                {
-                    newTarget = Path.Combine(dir, $"{name}_{counter}{ext}");
-                    counter++;
-                }
-                while (File.Exists(newTarget));
-
-                target = newTarget;
-            }
-
-            File.Move(source, target);
+            File.Delete(source);
         }
     }
 }

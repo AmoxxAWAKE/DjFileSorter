@@ -1,0 +1,31 @@
+Commit-Nachricht (für git commit -m):
+
+"Fix: Tooltips in MainViewModel und UI-Bindings
+
+- Ergänzt SortToolTip, DeleteToolTip und RestoreToolTip in DjFileSorter/ViewModels/MainViewModel.cs
+- Tooltips liefern kontextsensitive deutsche Hinweise (auch bei deaktivierten Buttons)
+- Behebt CS0103-Fehler durch fehlende Properties
+
+Hinweis: Diese Änderungen wurden nach Vorschlag und Anpassung durch GitHub Copilot vorgenommen."
+
+Empfohlene Befehle (vom Projekt-Root aus):
+
+# Prüfe aktuellen Branch
+git rev-parse --abbrev-ref HEAD
+
+# Stage geänderte Datei(en)
+git add DjFileSorter/ViewModels/MainViewModel.cs
+
+# Commit mit obiger Nachricht
+git commit -m "Fix: Tooltips in MainViewModel und UI-Bindings
+
+- Ergänzt SortToolTip, DeleteToolTip und RestoreToolTip in DjFileSorter/ViewModels/MainViewModel.cs
+- Tooltips liefern kontextsensitive deutsche Hinweise (auch bei deaktivierten Buttons)
+- Behebt CS0103-Fehler durch fehlende Properties
+
+Hinweis: Änderungen nach Vorschlag und Anpassung durch GitHub Copilot."
+
+# Push zum Remote (ersetze <branch> ggf. durch den aktuellen Branch-Namen)
+git push origin <branch>
+
+Kurz: führe die Befehle aus, überprüfe das Build und gegebenenfalls weitere Copilot-Änderungen im Repository. Falls du möchtest, kann ich die Commit-Nachricht anders formulieren oder zusätzliche Dateien zur Stage-Liste hinzufügen.

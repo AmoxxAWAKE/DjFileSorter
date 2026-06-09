@@ -1,26 +1,49 @@
-using System;
+﻿using System;
 using System.Windows.Input;
 
 namespace DjFileSorter.Commands
 {
     public class RelayCommand : ICommand
     {
-        private readonly Action<object> execute;
-        private readonly Func<object, bool> canExecute;
+        private readonly Action<object?>? _executeWithParam;
+        private readonly Action? _execute;
+        private readonly Predicate<object?>? _canExecuteWithParam;
+        private readonly Func<bool>? _canExecute;
 
-        public RelayCommand(Action<object> execute, Func<object, bool> canExecute = null)
+        // Constructor for parameterless Action
+        public RelayCommand(Action execute, Func<bool>? canExecute = null)
         {
-            this.execute = execute;
-            this.canExecute = canExecute;
+            _execute = execute ?? throw new ArgumentNullException(nameof(execute));
+            _canExecute = canExecute;
         }
 
-        public bool CanExecute(object parameter) => canExecute == null || canExecute(parameter);
-        public void Execute(object parameter) => execute(parameter);
-
-        public event EventHandler CanExecuteChanged
+        // Constructor for Action with parameter
+        public RelayCommand(Action<object?> execute, Predicate<object?>? canExecute = null)
         {
-            add => CommandManager.RequerySuggested += value;
-            remove => CommandManager.RequerySuggested -= value;
+            _executeWithParam = execute ?? throw new ArgumentNullException(nameof(execute));
+            _canExecuteWithParam = canExecute;
         }
+
+        public bool CanExecute(object? parameter)
+        {
+            if (_canExecuteWithParam != null) return _canExecuteWithParam(parameter);
+            if (_canExecute != null) return _canExecute();
+            return true;
+        }
+
+        public void Execute(object? parameter)
+        {
+            if (_executeWithParam != null)
+            {
+                _executeWithParam(parameter);
+                return;
+            }
+            _execute?.Invoke();
+        }
+
+        // Initialize event with an empty delegate to avoid nullability issues
+        public event EventHandler? CanExecuteChanged = delegate { };
+
+        public void RaiseCanExecuteChanged() => CanExecuteChanged?.Invoke(this, EventArgs.Empty);
     }
 }

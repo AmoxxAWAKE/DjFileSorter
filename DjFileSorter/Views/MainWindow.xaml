@@ -1,19 +1,100 @@
 ﻿<Window x:Class="DjFileSorter.Views.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:vm="clr-namespace:DjFileSorter.ViewModels"
-        Title="DJ File Sorter"
-        Width="900" Height="550"
-        WindowStartupLocation="CenterScreen"
-        Background="#1E1E1E"
-        Foreground="#E0E0E0"
-        FontFamily="Segoe UI">
+        Title="DjFileSorter" Height="765" Width="1000">
+    <Window.Resources>
+        <!-- Farbpalette -->
+        <Color x:Key="AccentColor">#FF3B82F6</Color>
+        <Color x:Key="SurfaceColor">#FFFFFFFF</Color>
+        <Color x:Key="WindowBgColor">#FFF3F6FB</Color>
+        <Color x:Key="MutedColor">#FF6B7280</Color>
+        <Color x:Key="ShadowColor">#22000000</Color>
+        <Color x:Key="AccentSuccessColor">#FF10B981</Color>
 
-    <Window.DataContext>
-        <vm:MainViewModel />
-    </Window.DataContext>
+        <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}" />
+        <SolidColorBrush x:Key="AccentSuccessBrush" Color="{StaticResource AccentSuccessColor}" />
+        <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource SurfaceColor}" />
+        <SolidColorBrush x:Key="WindowBackgroundBrush" Color="{StaticResource WindowBgColor}" />
+        <SolidColorBrush x:Key="MutedBrush" Color="{StaticResource MutedColor}" />
+        <SolidColorBrush x:Key="TextBrush" Color="#FF111827" />
 
-    <Grid Margin="30">
+        <!-- kleiner DropShadow -->
+        <DropShadowEffect x:Key="DropShadowSmall" Color="{StaticResource ShadowColor}" BlurRadius="10" ShadowDepth="2"/>
+
+        <!-- Fensterstil -->
+        <Style TargetType="Window">
+            <Setter Property="Background" Value="{StaticResource WindowBackgroundBrush}" />
+            <Setter Property="FontFamily" Value="Segoe UI" />
+        </Style>
+
+        <!-- Moderner Button -->
+        <Style x:Key="ModernButton" TargetType="Button">
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Background" Value="{StaticResource AccentBrush}" />
+            <Setter Property="Padding" Value="10,6" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="MinWidth" Value="90" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                    Background="{TemplateBinding Background}"
+                    CornerRadius="8"
+                    SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.95"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.85"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Background" Value="#FFB0C7FF"/>
+                                <Setter Property="Foreground" Value="#80FFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Sekundärer Button -->
+        <Style x:Key="GhostButton" TargetType="Button" BasedOn="{StaticResource ModernButton}">
+            <Setter Property="Background" Value="{StaticResource SurfaceBrush}" />
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="BorderBrush" Value="#1F111827" />
+        </Style>
+
+        <!-- ProgressBar modern -->
+        <Style TargetType="ProgressBar">
+            <Setter Property="Height" Value="8"/>
+            <Setter Property="Foreground" Value="{StaticResource AccentBrush}"/>
+            <Setter Property="Background" Value="#FFE8EEF9"/>
+        </Style>
+
+        <!-- ToolTip modern -->
+        <Style TargetType="ToolTip">
+            <Setter Property="Background" Value="{StaticResource SurfaceBrush}" />
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="Placement" Value="Mouse" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToolTip">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="6" Effect="{StaticResource DropShadowSmall}">
+                            <ContentPresenter Margin="4"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="18" Background="{StaticResource WindowBackgroundBrush}">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
@@ -21,129 +102,46 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!-- HEADER -->
-        <TextBlock Text="DJ File Sorter"
-                   FontSize="32"
-                   FontWeight="Bold"
-                   Margin="0 0 0 30"
-                   Foreground="#FFFFFF"/>
-
-        <!-- PATH + BUTTON -->
-        <StackPanel Orientation="Horizontal"
-                    Grid.Row="1"
-                    Margin="0 0 0 20">
-
-            <TextBox x:Name="TxtPath"
-                     Text="{Binding FolderPath}"
-                     Width="600"
-                     Height="38"
-                     Padding="10"
-                     Margin="0 0 20 0"
-                     Background="#2A2A2A"
-                     BorderBrush="#444"
-                     Foreground="#E0E0E0"
-                     BorderThickness="1"
-                     FontSize="14"/>
-
-            <!-- BROWSE BUTTON -->
-            <Button Content="Ordner wählen"
-                    Command="{Binding BrowseCommand}"
-                    Width="160" Height="38"
-                    FontWeight="SemiBold"
-                    Cursor="Hand">
-                <Button.Style>
-                    <Style TargetType="Button">
-                        <Setter Property="Background" Value="#007ACC"/>
-                        <Setter Property="Foreground" Value="White"/>
-                        <Setter Property="BorderBrush" Value="#005A9E"/>
-                        <Setter Property="BorderThickness" Value="1"/>
-                        <Setter Property="Padding" Value="5"/>
-                        <Setter Property="Template">
-                            <Setter.Value>
-                                <ControlTemplate TargetType="Button">
-                                    <Border Background="{TemplateBinding Background}"
-                                            BorderBrush="{TemplateBinding BorderBrush}"
-                                            BorderThickness="{TemplateBinding BorderThickness}"
-                                            CornerRadius="4">
-                                        <ContentPresenter HorizontalAlignment="Center"
-                                                          VerticalAlignment="Center"/>
-                                    </Border>
-                                </ControlTemplate>
-                            </Setter.Value>
-                        </Setter>
-                        <Style.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Background" Value="#0094FF"/>
-                            </Trigger>
-                        </Style.Triggers>
-                    </Style>
-                </Button.Style>
-            </Button>
+        <!-- TitleBar -->
+        <StackPanel Orientation="Horizontal" Grid.Row="0" VerticalAlignment="Center" Margin="0,0,0,12">
+            <Rectangle Width="6" Height="28" Fill="{StaticResource AccentBrush}" RadiusX="2" RadiusY="2" Margin="0,0,12,0"/>
+            <TextBlock Text="DjFileSorter" FontSize="20" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" VerticalAlignment="Center"/>
+            <TextBlock Text=" — Dateiorganisation" Foreground="{StaticResource MutedBrush}" Margin="8,0,0,0" VerticalAlignment="Center"/>
         </StackPanel>
 
-        <!-- LOG -->
-        <TextBox x:Name="TxtLog"
-                 Grid.Row="2"
-                 Text="{Binding LogText}"
-                 VerticalScrollBarVisibility="Auto"
-                 HorizontalScrollBarVisibility="Auto"
-                 TextWrapping="Wrap"
-                 IsReadOnly="True"
-                 Background="#2A2A2A"
-                 BorderBrush="#444"
-                 Foreground="#E0E0E0"
-                 Padding="10"
-                 FontSize="14"/>
+        <!-- Controls -->
+        <Grid Grid.Row="1" Margin="0,0,0,12" VerticalAlignment="Center" HorizontalAlignment="Left">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
 
-        <!-- PROGRESS + BUTTON -->
-        <StackPanel Grid.Row="3"
-                    Orientation="Horizontal"
-                    VerticalAlignment="Center"
-                    Margin="0 20 0 0">
+      <TextBox x:Name="FolderPathTextBox" Grid.Column="0" Height="36" VerticalContentAlignment="Center"
+               Text="{Binding FolderPath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,8,0" />
 
-            <ProgressBar x:Name="Progress"
-                         Width="600"
-                         Height="22"
-                         Maximum="{Binding ProgressMax}"
-                         Value="{Binding ProgressValue}"
-                         Margin="0 0 20 0"
-                         Background="#333"
-                         Foreground="#28A745"/>
+            <Button Grid.Column="1" Style="{StaticResource ModernButton}" Command="{Binding BrowseCommand}" Click="OnBrowseConfirmClick" Margin="0,0,8,0">Öffnen</Button>
+            <Button Grid.Column="2" Style="{StaticResource ModernButton}" Command="{Binding SortCommand}"
+                   ToolTip="{Binding SortToolTip}" ToolTipService.ShowOnDisabled="True" Margin="0,0,8,0">Sortieren</Button>
+            <Button Grid.Column="3" Style="{StaticResource GhostButton}" Background="{StaticResource AccentSuccessBrush}" Command="{Binding DeleteDuplicatesCommand}"
+                   ToolTip="{Binding DeleteToolTip}" ToolTipService.ShowOnDisabled="True" Margin="0,0,8,0">Duplikate sichern</Button>
+            <Button Grid.Column="4" Style="{StaticResource GhostButton}" Background="{StaticResource AccentSuccessBrush}" Command="{Binding RestoreBackupCommand}"
+                   ToolTip="{Binding RestoreToolTip}" ToolTipService.ShowOnDisabled="True">Wiederherstellen</Button>
+        </Grid>
 
-            <!-- SORT BUTTON -->
-            <Button Content="Sortieren"
-                    Command="{Binding SortCommand}"
-                    Width="160" Height="38"
-                    FontWeight="SemiBold"
-                    Cursor="Hand">
-                <Button.Style>
-                    <Style TargetType="Button">
-                        <Setter Property="Background" Value="#28A745"/>
-                        <Setter Property="Foreground" Value="White"/>
-                        <Setter Property="BorderBrush" Value="#1E7E34"/>
-                        <Setter Property="BorderThickness" Value="1"/>
-                        <Setter Property="Padding" Value="5"/>
-                        <Setter Property="Template">
-                            <Setter.Value>
-                                <ControlTemplate TargetType="Button">
-                                    <Border Background="{TemplateBinding Background}"
-                                            BorderBrush="{TemplateBinding BorderBrush}"
-                                            BorderThickness="{TemplateBinding BorderThickness}"
-                                            CornerRadius="4">
-                                        <ContentPresenter HorizontalAlignment="Center"
-                                                          VerticalAlignment="Center"/>
-                                    </Border>
-                                </ControlTemplate>
-                            </Setter.Value>
-                        </Setter>
-                        <Style.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Background" Value="#34D058"/>
-                            </Trigger>
-                        </Style.Triggers>
-                    </Style>
-                </Button.Style>
-            </Button>
-        </StackPanel>
+        <!-- Inhalt: Beispiel ListView mit Progress -->
+        <Border Grid.Row="2" Background="{StaticResource SurfaceBrush}" CornerRadius="10" Padding="12" Effect="{StaticResource DropShadowSmall}">
+          <Grid>
+            <ProgressBar Height="8" Minimum="0" Maximum="{Binding ProgressMax}" Value="{Binding ProgressValue}" IsIndeterminate="{Binding IsBusy}" VerticalAlignment="Top"/>
+            <ListView Margin="0,18,0,0" ItemsSource="{Binding FileList}">
+              <!-- ItemTemplate hier anpassen -->
+            </ListView>
+          </Grid>
+        </Border>
+
+        <!-- Footer / Log -->
+        <TextBox Grid.Row="3" Text="{Binding LogText}" IsReadOnly="True" Height="120" Margin="0,12,0,0" TextWrapping="Wrap" Background="{StaticResource SurfaceBrush}"/>
     </Grid>
 </Window>
